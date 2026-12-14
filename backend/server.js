@@ -12,7 +12,7 @@ const proofRoutes = require('./routes/proofRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT;
 
 // Security headers (allow cross-origin embedding/viewing of uploaded proof files)
 app.use(
