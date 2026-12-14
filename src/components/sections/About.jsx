@@ -396,12 +396,12 @@ function DirectorMessage() {
   return (
     <section
       id="directors-message"
-      className="bg-white px-5 py-14 sm:px-8 lg:py-16"
+      className="bg-white px-5 py-10 sm:px-8 lg:py-12"
     >
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
 
         <p
-          className="mb-5 text-xs font-bold
+          className="mb-4 text-xs font-bold
             uppercase tracking-[0.2em] text-[#A47720]"
         >
           Director's Message
@@ -410,7 +410,7 @@ function DirectorMessage() {
         <img
           src={director.photo}
           alt={director.name}
-          className="mb-5 h-24 w-24 rounded-full
+          className="mb-4 h-24 w-24 rounded-full
             border-[3px] border-[#E5A82B]
             bg-[#1F3589] object-cover"
           onError={(e) => {
@@ -418,17 +418,18 @@ function DirectorMessage() {
           }}
         />
 
-        <Quote size={25} className="mb-3 text-[#E5A82B]" />
+        <Quote size={23} className="mb-2 text-[#E5A82B]" />
 
-        <p
-          className="max-w-2xl whitespace-pre-line
-            font-serif text-xs italic leading-8
-            text-[#1F3589] sm:text-xl"
-        >
-          {director.message}
-        </p>
+        <div className="max-w-2xl space-y-3 font-serif text-sm italic leading-relaxed text-[#1F3589] sm:text-base">
+          {director.message
+            .trim()
+            .split('\n\n')
+            .map((paragraph, index) => (
+              <p key={index}>{paragraph.trim()}</p>
+            ))}
+        </div>
 
-        <div className="mt-5">
+        <div className="mt-4">
           <h3 className="font-bold text-[#1F3589]">
             {director.name}
           </h3>
@@ -442,6 +443,7 @@ function DirectorMessage() {
     </section>
   );
 }
+
 
 
 function StoryCard({ card, index }) {
