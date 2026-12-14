@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 
 const path = require('path');
@@ -12,7 +13,7 @@ const proofRoutes = require('./routes/proofRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5000;
 
 // Security headers (allow cross-origin embedding/viewing of uploaded proof files)
 app.use(
@@ -21,11 +22,11 @@ app.use(
   })
 );
 
-// Restrict CORS strictly to configured frontend URL(s)
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+// CORS configuration - Hardcoded frontend URLs
+const allowedOrigins = [
+  'https://icbd.vercel.app',
+  'http://localhost:5173',
+];
 
 app.use(
   cors({
@@ -33,16 +34,18 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
+
       return callback(new Error('Not allowed by CORS'));
     },
-    methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
   })
 );
 
 // Rate limiting for all /api routes
 const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
+  windowMs: 15 * 60 * 1000,
   max: 100,
   standardHeaders: true,
   legacyHeaders: false,
@@ -81,11 +84,13 @@ app.use('/api/proof-submissions', proofRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
+// Start server
 const startServer = async () => {
   try {
     await connectDB();
+
     app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
+      console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
     console.error('Failed to start server:', error.message);
