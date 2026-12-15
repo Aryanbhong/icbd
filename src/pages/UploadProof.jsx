@@ -1,6 +1,6 @@
 
 import { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
   Upload,
   CheckCircle2,
@@ -20,6 +20,19 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
+// Map registration categories to the available proof dropdown options
+const CATEGORY_MAP = {
+  'Research Scholar / PhD Student': 'Research Scholar',
+  'Faculty / Academician (Indian)': 'Author (Academic)',
+  'Industry Professional (Indian)': 'Industry Delegate',
+  'Student (UG/PG)': 'Student',
+  'International Delegate (Online)': 'Other',
+  'International Delegate (In-person)': 'Other',
+};
+
+const mapToProofCategory = (category) =>
+  CATEGORY_MAP[category] || category || 'Author (Academic)';
+
 const bankInfo = {
   accountName:
     'SIES COLLEGE OF MANAGEMENT STUDIES / V SHANKAR / VISWANATHAN S.',
@@ -31,7 +44,23 @@ const bankInfo = {
 
 export function UploadPaymentProof() {
   const navigate = useNavigate();
+  const location = useLocation();
   const fileInputRef = useRef(null);
+
+  // Registration data carried over from the registration form (if any)
+  const carriedRegistration = location.state || null;
+  const carriedCategory = carriedRegistration?.category || null;
+
+  const buildInitialForm = () => ({
+    fullName: carriedRegistration?.fullName || '',
+    email: carriedRegistration?.email || '',
+    phone: carriedRegistration?.phone || '',
+    category: mapToProofCategory(carriedCategory),
+    utrNumber: '',
+    paymentDate: todayDate,
+    amountPaid: '',
+    remarks: '',
+  });
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -45,16 +74,7 @@ export function UploadPaymentProof() {
     String(today.getDate()).padStart(2, '0'),
   ].join('-');
 
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    category: 'Author (Academic)',
-    utrNumber: '',
-    paymentDate: todayDate,
-    amountPaid: '',
-    remarks: '',
-  });
+  const [formData, setFormData] = useState(buildInitialForm);
 
   const [selectedFile, setSelectedFile] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -132,16 +152,7 @@ export function UploadPaymentProof() {
   };
 
   const resetForm = () => {
-    setFormData({
-      fullName: '',
-      email: '',
-      phone: '',
-      category: 'Author (Academic)',
-      utrNumber: '',
-      paymentDate: todayDate,
-      amountPaid: '',
-      remarks: '',
-    });
+    setFormData(buildInitialForm());
 
     setSelectedFile(null);
 
@@ -176,6 +187,9 @@ export function UploadPaymentProof() {
       payload.append('email', formData.email);
       payload.append('phone', formData.phone);
       payload.append('category', formData.category);
+      if (carriedRegistration?.registrationId) {
+        payload.append('registrationId', carriedRegistration.registrationId);
+      }
       payload.append('utrNumber', formData.utrNumber);
       payload.append('paymentDate', formData.paymentDate);
       payload.append('amountPaid', formData.amountPaid);
@@ -265,6 +279,33 @@ export function UploadPaymentProof() {
             subtitle="Complete your payment and submit your transaction details for verification."
           />
         </div>
+
+        {/* Carried registration summary (if proceeding from registration) */}
+        {carriedRegistration && (
+          <div className="mb-4 flex flex-col gap-3 rounded-xl border border-[#E5A82B]/40 bg-[#FFF9E9] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1F3589] text-xs font-bold text-white">
+                {carriedRegistration?.categoryId
+                  ? String(carriedRegistration.categoryId).padStart(2, '0')
+                  : '✓'}
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A8750B]">
+                  Registering for
+                </p>
+                <p className="text-sm font-bold text-gray-900">
+                  {carriedRegistration.category}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 text-[11px] font-medium text-gray-600">
+              <CheckCircle2 size={15} className="text-green-600" />
+              <span>
+                Delegate details pre-filled from your registration.
+              </span>
+            </div>
+          </div>
+        )}
 
         {isSuccess ? (
           /* Success Screen */
@@ -611,11 +652,10 @@ export function UploadPaymentProof() {
                     onDragLeave={() => setIsDragging(false)}
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current?.click()}
-                    className={`cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition ${
-                      isDragging
-                        ? 'border-[#1F3589] bg-[#1F3589]/5'
-                        : 'border-gray-200 bg-gray-50 hover:border-[#1F3589]/50 hover:bg-[#1F3589]/5'
-                    }`}
+                    className={`cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition ${isDragging
+                      ? 'border-[#1F3589] bg-[#1F3589]/5'
+                      : 'border-gray-200 bg-gray-50 hover:border-[#1F3589]/50 hover:bg-[#1F3589]/5'
+                      }`}
                   >
                     <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#1F3589]/10">
                       <Upload size={20} className="text-[#1F3589]" />

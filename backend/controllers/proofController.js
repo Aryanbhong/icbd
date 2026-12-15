@@ -24,6 +24,7 @@ const createProofSubmission = async (req, res, next) => {
       paymentDate,
       amountPaid,
       remarks,
+      registrationId,
     } = req.body;
 
     const fileUrl = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
@@ -42,6 +43,7 @@ const createProofSubmission = async (req, res, next) => {
       proofFileUrl: fileUrl,
       proofFileMimeType: req.file.mimetype,
       proofFileSize: req.file.size,
+      registrationId: registrationId || null,
       status: 'pending',
     });
 

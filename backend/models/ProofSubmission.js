@@ -83,6 +83,11 @@ const proofSubmissionSchema = new mongoose.Schema(
       type: Number,
       required: [true, 'Proof file size is required'],
     },
+    registrationId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Registration',
+      default: null,
+    },
     status: {
       type: String,
       enum: {

@@ -86,17 +86,15 @@ export function Registration() {
           <button
             type="button"
             onClick={() => setIncludeGst(!includeGst)}
-            className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F3589] focus-visible:ring-offset-2 ${
-              includeGst ? 'bg-[#1F3589]' : 'bg-slate-300'
-            }`}
+            className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F3589] focus-visible:ring-offset-2 ${includeGst ? 'bg-[#1F3589]' : 'bg-slate-300'
+              }`}
             role="switch"
             aria-checked={includeGst}
             aria-label="Include GST in registration fees"
           >
             <span
-              className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition duration-200 ease-in-out ${
-                includeGst ? 'translate-x-4' : 'translate-x-0'
-              }`}
+              className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition duration-200 ease-in-out ${includeGst ? 'translate-x-4' : 'translate-x-0'
+                }`}
             />
           </button>
         </div>
@@ -128,17 +126,15 @@ export function Registration() {
                   type="button"
                   onClick={() => setSelectedId(fee.id)}
                   aria-pressed={isSelected}
-                  className={`group flex items-center justify-between gap-3 rounded-xl p-3.5 text-left transition-all duration-200 sm:p-4 ${
-                    isSelected
+                  className={`group flex items-center justify-between gap-3 rounded-xl p-3.5 text-left transition-all duration-200 sm:p-4 ${isSelected
                       ? 'bg-[#1F3589] text-white shadow-md'
                       : 'border border-slate-200/80 bg-white text-slate-800 hover:-translate-y-0.5 hover:border-[#1F3589]/40 hover:shadow-sm'
-                  }`}
+                    }`}
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <span
-                      className={`text-xs font-bold ${
-                        isSelected ? 'text-[#E5A82B]' : 'text-slate-400'
-                      }`}
+                      className={`text-xs font-bold ${isSelected ? 'text-[#E5A82B]' : 'text-slate-400'
+                        }`}
                     >
                       {String(fee.id).padStart(2, '0')}
                     </span>
@@ -150,9 +146,8 @@ export function Registration() {
 
                       {fee.note && (
                         <p
-                          className={`mt-1 text-[10px] leading-relaxed sm:text-xs ${
-                            isSelected ? 'text-slate-200' : 'text-slate-500'
-                          }`}
+                          className={`mt-1 text-[10px] leading-relaxed sm:text-xs ${isSelected ? 'text-slate-200' : 'text-slate-500'
+                            }`}
                         >
                           {fee.note}
                         </p>
@@ -162,18 +157,16 @@ export function Registration() {
 
                   <div className="ml-2 flex shrink-0 items-center gap-2">
                     <span
-                      className={`text-xs font-bold sm:text-sm ${
-                        isSelected ? 'text-[#E5A82B]' : 'text-[#1F3589]'
-                      }`}
+                      className={`text-xs font-bold sm:text-sm ${isSelected ? 'text-[#E5A82B]' : 'text-[#1F3589]'
+                        }`}
                     >
                       {formatAmount(fee.regular, fee.currency)}
                     </span>
 
                     <ChevronRight
                       size={15}
-                      className={`transition-transform duration-200 group-hover:translate-x-0.5 ${
-                        isSelected ? 'text-[#E5A82B]' : 'text-slate-400'
-                      }`}
+                      className={`transition-transform duration-200 group-hover:translate-x-0.5 ${isSelected ? 'text-[#E5A82B]' : 'text-slate-400'
+                        }`}
                     />
                   </div>
                 </button>
@@ -273,7 +266,7 @@ export function Registration() {
                 <div className="mt-6 border-t border-slate-100 pt-5">
                   <button
                     type="button"
-                    onClick={() => navigate('/upload-payment-proof')}
+                    onClick={() => navigate(`/register/${selectedId}`)}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F3589] py-3.5 text-xs font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#101D4B] hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A82B] focus-visible:ring-offset-2 sm:text-sm"
                   >
                     Proceed to Registration

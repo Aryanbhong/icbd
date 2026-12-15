@@ -10,6 +10,7 @@ const rateLimit = require('express-rate-limit');
 const connectDB = require('./config/db');
 const heroRoutes = require('./routes/heroRoutes');
 const proofRoutes = require('./routes/proofRoutes');
+const registrationRoutes = require('./routes/registrationRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -79,6 +80,7 @@ app.get('/api/health', (_req, res) => {
 // Routes
 app.use('/api/hero-submissions', heroRoutes);
 app.use('/api/proof-submissions', proofRoutes);
+app.use('/api/registrations', registrationRoutes);
 
 // Error handling
 app.use(notFoundHandler);

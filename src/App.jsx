@@ -10,6 +10,7 @@ import BackToTop from './components/layout/BackToTop';
 import Home from './pages/Home';
 import BankDetails from './components/sections/BankDetails';
 import UploadPaymentProof from './pages/UploadProof';
+import RegistrationForm from './pages/RegistrationForm';
 
 function AppLayout() {
   const location = useLocation();
@@ -39,6 +40,10 @@ function AppLayout() {
           <Route
             path="/upload-payment-proof"
             element={<UploadPaymentProof />}
+          />
+          <Route
+            path="/register/:categoryId"
+            element={<RegistrationForm />}
           />
         </Routes>
       </main>
